@@ -1,0 +1,27 @@
+-- Optional: JPA auto-creates tables in dev (H2). Use this for PostgreSQL/MySQL.
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  username VARCHAR(64) UNIQUE NOT NULL,
+  email VARCHAR(128) UNIQUE NOT NULL,
+  password_hash VARCHAR(255),
+  cash DECIMAL(18,2) DEFAULT 100000.00
+);
+
+CREATE TABLE IF NOT EXISTS positions (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id BIGINT NOT NULL,
+  symbol VARCHAR(16) NOT NULL,
+  quantity INT NOT NULL,
+  avg_price DECIMAL(18,4) NOT NULL,
+  UNIQUE(user_id, symbol)
+);
+
+CREATE TABLE IF NOT EXISTS trades (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id BIGINT NOT NULL,
+  symbol VARCHAR(16) NOT NULL,
+  side VARCHAR(8) NOT NULL,
+  quantity INT NOT NULL,
+  price DECIMAL(18,4) NOT NULL,
+  ts TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

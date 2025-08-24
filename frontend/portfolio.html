@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Portfolio — Paper Trader</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="index.html">📈 Paper Trader</a></header>
+  <main class="container">
+    <h2>Your Portfolio</h2>
+    <section class="card">
+      <div class="row">
+        <div>Cash: <strong id="cash">$0</strong></div>
+        <div>Holdings Value: <strong id="holdings">$0</strong></div>
+        <div>Total Equity: <strong id="equity">$0</strong></div>
+      </div>
+    </section>
+    <section class="card">
+      <h3>Positions</h3>
+      <table id="positionsTbl">
+        <thead><tr><th>Symbol</th><th>Qty</th><th>Avg</th><th>Last</th><th>P&L</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="js/app.js"></script>
+  <script src="js/portfolio.js"></script>
+</body>
+</html>
